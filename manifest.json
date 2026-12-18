@@ -1,0 +1,21 @@
+{
+  "name": "VocaTape Dictionary",
+  "formatVersion": 1,
+  "counts": {
+    "entries": 7812,
+    "senses": 17673,
+    "examples": 25485,
+    "collocations": 33297,
+    "audio": 15624,
+    "images": 550
+  },
+  "sha256": {
+    "entries.jsonl": "47b12dda223671b7a019362ac8871934888219c1d161fba79d558a0edf46f879",
+    "text-manifest.json": "55d6ce9c6c81ccb8629b95d468d8bba8bf4a3d9907d567f1c78732f720922093",
+    "media.jsonl": "61776495c2aff72a52c6b39346e54c20ca4fe327e70288fa0615e841b2d5ac7d"
+  },
+  "audioModel": "Kokoro-82M v1.0",
+  "imageModel": "Qwen-Image 2.1 FP8",
+  "imageReview": "gpt-6.1-terra",
+  "queueSha256": "618115113686c513f0336fe844219c5f82becfd4f3e1d2b90e2d5cfaf4309766"
+}
