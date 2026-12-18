@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite VocaTape Dictionary contributors and link to the edition you used."
+type: dataset
+title: "VocaTape Dictionary · 英汉补充词典"
+authors:
+  - name: VocaTape Dictionary contributors
+repository-code: "https://github.com/juju-w/vocatape-dictionary"
+url: "https://github.com/juju-w/vocatape-dictionary/releases"
+license: CC-BY-4.0
+keywords:
+  - English
+  - Chinese
+  - dictionary
+  - vocabulary
+  - illustrations
+  - pronunciation

@@ -1,0 +1,30 @@
+name: 词条纠错
+description: 反馈释义、例句、音标、发音或配图问题
+title: "[纠错] "
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: 词头或编号
+      placeholder: attic
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 涉及内容
+      options:
+        - 词头、词性或释义
+        - 例句、译文或搭配
+        - 音标或发音
+        - 插图与义项
+        - 文件或其他
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: 问题和建议
+      description: 请给出具体义项、口音或文件名。有参考链接时也请一并提供。
+    validations:
+      required: true
