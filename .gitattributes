@@ -1,3 +1,8 @@
 * text=auto eol=lf
 *.mp3 binary
 *.webp binary
+
+*.csv -text -diff
+public/atlas/entries/*.json -diff
+public/atlas/index.json -diff
+data/*.json -diff
