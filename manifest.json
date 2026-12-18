@@ -7,12 +7,13 @@
     "examples": 25485,
     "collocations": 33297,
     "audio": 15624,
-    "images": 550
+    "images": 5186
   },
   "sha256": {
+    "catalog.json": "f4e9031013f21d5ce3868e1c80561b17ed9fdb9ea7a53cefad43758da7b486b7",
     "entries.jsonl": "47b12dda223671b7a019362ac8871934888219c1d161fba79d558a0edf46f879",
     "text-manifest.json": "55d6ce9c6c81ccb8629b95d468d8bba8bf4a3d9907d567f1c78732f720922093",
-    "media.jsonl": "61776495c2aff72a52c6b39346e54c20ca4fe327e70288fa0615e841b2d5ac7d"
+    "media.jsonl": "cf29e98ed3f5c839344aa48313f5bb8eca693a1d0af75f03935f2aa4fe9cb15c"
   },
   "audioModel": "Kokoro-82M v1.0",
   "imageModel": "Qwen-Image 2.1 FP8",

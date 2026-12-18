@@ -37,22 +37,54 @@ def csv_index(path, columns):
         return {tuple(r[k] for k in columns): r for r in csv.DictReader(file)}
 
 
-def build(root, master):
+BOOKS = {
+    '小学英语':'primary', '初中英语':'junior', '高中英语':'senior', 'PET 备考词汇':'pet',
+    '雅思听力核心词':'listening', '雅思考试词汇':'ielts', '牛津常用词':'oxford',
+    '四级常用词':'cet4', '六级常用词':'cet6', '英语专四':'tem4', '英语专八':'tem8'
+}
+
+
+def catalog(root, entries):
+    by_id = {e['id']: {} for e in entries}
+    with (root / 'data/听写词库.csv').open(encoding='utf-8-sig', newline='') as stream:
+        for row in csv.DictReader(stream):
+            key = row['词条编号']
+            if key not in by_id:
+                continue
+            item = by_id[key]
+            require(item.setdefault('level', row['参考难度']) == row['参考难度'], key)
+            item.setdefault('books', []).append(BOOKS[row['词库']])
+            if row['场景']:
+                item['scene'] = row['场景']
+    require(all(row.get('books') for row in by_id.values()), 'Missing category')
+    return (json.dumps(dict(topics=[[v,k] for k,v in BOOKS.items()],entries=by_id),
+                       ensure_ascii=False,separators=(',',':'))+'\n').encode()
+
+
+def build(root, master, standalone=False):
     source = root / 'data/vocatape'
     raw = (source / 'entries.jsonl').read_bytes()
     text = read(source / 'manifest.json')
     require(sha(raw) == text['sha256'], 'Text checksum')
     entries = list(map(json.loads, raw.splitlines()))
     require(len(entries) == text['entries'] == len({e['id'] for e in entries}), 'Text IDs')
-    site, full = read(source / 'art/manifest.json'), read(master / 'master.json')
+    # A standalone edition can include newer approved images than the live site.
+    site = read(master / 'approved.json') if standalone else read(source / 'art/manifest.json')
+    full = read(master / 'master.json')
     for key in ('textSha256', 'queueSha256', 'model', 'formatVersion'):
         require(site[key] == full[key], key)
     require(full['textSha256'] == text['sha256'], 'Image edition')
     images = {row['id']: row for row in full['images']}
     require(len(site['images']) == len(full['images']) == len(images), 'Image count')
     for row in site['images']:
-        require({**images[row['id']], 'sha256': row['sha256']} == row, row['id'])
-        require(row['grade'] == 'A' and sha((source / 'art' / (row['key']+'.webp')).read_bytes()) == row['sha256'], row['id'])
+        require(row['grade'] == 'A', row['id'])
+        original = dict(images[row['id']])
+        del original['sha256']
+        if standalone:
+            require(original == row, row['id'])
+        else:
+            require({**original, 'sha256': row['sha256']} == row, row['id'])
+            require(sha((source / 'art' / (row['key']+'.webp')).read_bytes()) == row['sha256'], row['id'])
     words = csv_index(root / 'data/听写词库.csv', ['词条编号'])
     clips = csv_index(root / 'data/音轨清单.csv', ['英文', '口音'])
 
@@ -86,6 +118,7 @@ def build(root, master):
         media.append(item)
     require(not images, 'Unmatched illustrations')
     contents = {
+        'catalog.json': catalog(root, entries),
         'entries.jsonl': raw, 'text-manifest.json': (source / 'manifest.json').read_bytes(),
         'media.jsonl': ''.join(json.dumps(r,ensure_ascii=False,separators=(',',':'))+'\n' for r in media).encode(),
     }
@@ -107,5 +140,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('checkout',type=Path)
     parser.add_argument('--masters',type=Path)
+    parser.add_argument('--standalone',action='store_true',help='Verify against the reviewed queue instead of the web snapshot')
     args = parser.parse_args()
-    build(args.checkout, args.masters or args.checkout / 'offline/illustrations/terra-v2')
+    build(args.checkout, args.masters or args.checkout / 'offline/illustrations/terra-v2', args.standalone)

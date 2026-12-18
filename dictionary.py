@@ -30,7 +30,7 @@ def lookup(word):
 def verify():
     info = json.loads((ROOT / 'manifest.json').read_bytes())
     check(info['formatVersion'] == 1, 'Format')
-    for name in ['entries.jsonl','media.jsonl','text-manifest.json']:
+    for name in ['entries.jsonl','media.jsonl','text-manifest.json','catalog.json']:
         check(sha256((ROOT / name).read_bytes()).hexdigest() == info['sha256'][name], name)
     check(json.loads((ROOT / 'text-manifest.json').read_bytes())['sha256'] == info['sha256']['entries.jsonl'], 'Edition')
     entries = {}

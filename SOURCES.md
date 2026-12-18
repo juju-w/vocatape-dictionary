@@ -15,4 +15,8 @@
 - 鸣谢 [词光 · Word Atlas contributors](https://github.com/designfuchen/word-atlas) 的词典设计和插画脚本。词光原有内容采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，见[上游说明](licenses/Word-Atlas.md)。补充词典按各自义项重新设计场景，风格提示参考该脚本。
 - 画面采用 [Qwen-Image 2.1 FP8](https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized)，文本编码器和 VAE 来自 [Comfy-Org](https://huggingface.co/Comfy-Org/Qwen-Image-2.1)。在 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 上生成 512 像素方图，采样 16 步，经 [waifu2x-ncnn-vulkan](https://github.com/nihui/waifu2x-ncnn-vulkan) 放大两倍，用 [sharp](https://sharp.pixelplumbing.com/) 转为 WebP。Terra 对照词性、中英文义项及画面进行自动筛选。仅收入 A 级图像，仍需人工校订。
 
-自编文本、项目插图和合成音频暂未另行开放授权。上游资料保留各自的许可和署名。
+## 文件组织与许可
+
+数据导出参考 [Word Atlas 数据格式](https://github.com/designfuchen/word-atlas/blob/main/docs/dataset.md)，保留多义项的例句与搭配，分类取自主站练习词库。通过 [WebP 工具](https://developers.google.com/speed/webp/docs/cwebp) 将高清插图另行导出为 512 和 256 像素版本。封面与示例使用本仓库已收录的插画。
+
+代码采用 [MIT](LICENSE)，词典内容在可授权的范围内采用 [CC BY 4.0](CONTENT_LICENSE.md)。上游资料保留各自的许可和署名。
